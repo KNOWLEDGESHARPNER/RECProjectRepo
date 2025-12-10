@@ -1,0 +1,42 @@
+<form id="registrationForm">
+  <label>Name:</label>
+  <input type="text" id="name"><br><br>
+  
+  <label>Email:</label>
+  <input type="email" id="email"><br><br>
+  
+  <label>Password:</label>
+  <input type="password" id="password"><br><br>
+  
+  <button type="submit">Register</button>
+</form>
+
+<p id="errorMsg" style="color:red;"></p>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form from submitting immediately
+    
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+
+    let error = "";
+
+    if (name === "") {
+        error = "Name is required.";
+    } else if (!email.includes("@")) {
+        error = "Enter a valid email.";
+    } else if (password.length < 6) {
+        error = "Password must be at least 6 characters long.";
+    }
+
+    if (error) {
+        document.getElementById("errorMsg").textContent = error;
+    } else {
+        document.getElementById("errorMsg").textContent = "";
+        alert("Form submitted successfully!");
+        // Further form processing can be done here
+    }
+});
+</script>

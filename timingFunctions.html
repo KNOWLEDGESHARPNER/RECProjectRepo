@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+//     console.log("Message 1");
+//     setTimeout(function() {
+//     console.log("This appears after 2 seconds");
+//     }, 2000);
+// console.log("Message 2");
+
+let count = 0;
+let intervalID = setInterval(function() {
+    count++;
+    console.log("Count:", count);
+    if (count === 5) {
+        clearInterval(intervalID); // stops after 5 executions
+    }
+}, 1000);
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
